@@ -61,19 +61,18 @@ def rand(shape, seed=None):
 
 # Step 7 - lazybuffer_unary_e
 def e(self, op):
-    op_name, x = op.name, self._np
-    if op_name == 'NEG':
-        return LazyBuffer(-x)
-    elif op_name == 'RELU':
-        return LazyBuffer(np.maximum(x, 0))
-    elif op_name == 'LOG':
-        return LazyBuffer(np.log(x)) 
-    elif op_name == 'EXP':
-        return LazyBuffer(np.exp(x))
-    elif op_name == 'SQRT':
-        return LazyBuffer(np.sqrt(x))
-    elif op_name == 'SIGMOID':
-        return LazyBuffer(1 / (1 + np.exp(-x)))
+    if op.name == 'NEG':
+        return LazyBuffer(-self._np)
+    elif op.name == 'RELU':
+        return LazyBuffer(np.maximum(self._np, 0))
+    elif op.name == 'LOG':
+        return LazyBuffer(np.log(self._np)) 
+    elif op.name == 'EXP':
+        return LazyBuffer(np.exp(self._np))
+    elif op.name == 'SQRT':
+        return LazyBuffer(np.sqrt(self._np))
+    elif op.name == 'SIGMOID':
+        return LazyBuffer(1 / (1 + np.exp(-self._np)))
     else:
         raise ValueError("Param 'op' must be one of: 'NEG', 'RELU', 'LOG', 'EXP', 'SQRT', 'SIGMOID'")
 LazyBuffer.e = e
