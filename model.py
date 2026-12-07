@@ -15,7 +15,7 @@ def prod(shape):
 
 # Step 2 - argsort
 def argsort(values):
-    return sorted(range(len(values)), key = lambda i : values[i])
+    return sorted(range(len(values)), key = values.__getitem__)
 
 # Step 3 - make_op_enums (not yet solved)
 # TODO: implement
