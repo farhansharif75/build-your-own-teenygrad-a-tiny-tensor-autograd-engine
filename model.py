@@ -67,7 +67,7 @@ def e(self, op):
     elif op.name == 'EXP' : return LazyBuffer(np.exp(self._np))
     elif op.name == 'SQRT' : return LazyBuffer(np.sqrt(self._np))
     elif op.name == 'SIGMOID' : return LazyBuffer(1 / (1 + np.exp(-self._np)))
-    else : raise ValueError("Param 'op' must be one of: 'NEG', 'RELU', 'LOG', 'EXP', 'SQRT', 'SIGMOID'")
+    else : raise ValueError(f"Unknown unary operation: {op.name}")
 LazyBuffer.e = e
 
 # Step 8 - lazybuffer_binary_e (not yet solved)
