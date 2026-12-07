@@ -54,8 +54,10 @@ def const(value, shape):
     return LazyBuffer(np.full(shape = shape, fill_value = value, dtype = np.float32))
 LazyBuffer.const = staticmethod(const)
 
-# Step 6 - rand (not yet solved)
-# TODO: implement
+# Step 6 - rand
+def rand(shape, seed=None):
+    rng = np.random.default_rng(seed = seed)
+    return LazyBuffer(rng.random(size = shape, dtype = np.float32))
 
 # Step 7 - lazybuffer_unary_e (not yet solved)
 # TODO: implement
