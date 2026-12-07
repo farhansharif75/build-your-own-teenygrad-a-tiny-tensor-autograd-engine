@@ -59,8 +59,24 @@ def rand(shape, seed=None):
     rng = np.random.default_rng(seed = seed)
     return LazyBuffer(rng.random(size = shape, dtype = np.float32))
 
-# Step 7 - lazybuffer_unary_e (not yet solved)
-# TODO: implement
+# Step 7 - lazybuffer_unary_e
+def e(self, op):
+    op_name, x = op.name, self._np
+    if op_name == 'NEG':
+        return LazyBuffer(-x)
+    elif op_name == 'RELU':
+        return LazyBuffer(np.maximum(x, 0))
+    elif op_name == 'LOG':
+        return LazyBuffer(np.log(x)) 
+    elif op_name == 'EXP':
+        return LazyBuffer(np.exp(x))
+    elif op_name == 'SQRT':
+        return LazyBuffer(np.sqrt(x))
+    elif op_name == 'SIGMOID':
+        return LazyBuffer(1 / (1 + np.exp(-x)))
+    else:
+        raise ValueError("Param 'op' must be one of: 'NEG', 'RELU', 'LOG', 'EXP', 'SQRT', 'SIGMOID'")
+LazyBuffer.e = e
 
 # Step 8 - lazybuffer_binary_e (not yet solved)
 # TODO: implement
