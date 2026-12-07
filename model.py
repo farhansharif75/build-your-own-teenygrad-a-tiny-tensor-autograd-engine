@@ -82,8 +82,12 @@ def lazybuffer_binary_e(self, op, other):
     elif name == 'MAX' : return LazyBuffer(np.maximum(self._np, other._np))
     else : raise ValueError(f"Unknown binary operation: {name}")
 
-# Step 9 - lazybuffer_r (not yet solved)
-# TODO: implement
+# Step 9 - lazybuffer_r
+def r(self, op, axis):
+    name = getattr(op, 'name', None)
+    if name == 'SUM' : return LazyBuffer(self._np.sum(axis = axis, keepdims = True))
+    elif name == 'MAX' : return LazyBuffer(self._np.max(axis = axis, keepdims = True))
+    else : raise ValueError(f'Unknown reduction operation: {f}')
 
 # Step 10 - lazybuffer_reshape (not yet solved)
 # TODO: implement
