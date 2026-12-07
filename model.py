@@ -89,8 +89,9 @@ def r(self, op, axis):
     elif name == 'MAX' : return LazyBuffer(self._np.max(axis = axis, keepdims = True))
     else : raise ValueError(f'Unknown reduction operation: {f}')
 
-# Step 10 - lazybuffer_reshape (not yet solved)
-# TODO: implement
+# Step 10 - lazybuffer_reshape
+def reshape(self, new_shape):
+    return LazyBuffer(self._np.reshape(new_shape))
 
 # Step 11 - lazybuffer_expand (not yet solved)
 # TODO: implement
