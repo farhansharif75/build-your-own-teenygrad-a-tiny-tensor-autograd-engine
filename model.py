@@ -26,8 +26,28 @@ def make_op_enums():
     MovementOps = enum.Enum('MovementOps', ['RESHAPE', 'EXPAND', 'PERMUTE'])
     return UnaryOps, BinaryOps, ReduceOps, MovementOps
 
-# Step 4 - LazyBuffer (not yet solved)
-# TODO: implement
+# Step 4 - LazyBuffer
+class LazyBuffer:
+    def __init__(self, np_array):
+        self._np = np.asarray(np_array)
+        self.shape = tuple(int(dim) for dim in self._np.shape)
+        self.dtype = self._np.dtype
+
+    def __array__(self, dtype=None, copy=None):
+        if copy:
+            return np.array(self._np, dtype=dtype, copy=True)
+        return np.asarray(self._np, dtype=dtype)
+    
+    def __float__(self):
+        if self._np.ndim != 0:
+            raise TypeError("only 0-d buffers can be converted to float")
+        return float(self._np)
+    
+    def __repr__(self):
+        return repr(self._np)
+    
+    def __str__(self):
+        return str(self._np)
 
 # Step 5 - lazybuffer_const (not yet solved)
 # TODO: implement
