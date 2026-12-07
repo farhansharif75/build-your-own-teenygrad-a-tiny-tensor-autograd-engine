@@ -73,13 +73,14 @@ LazyBuffer.e = e
 
 # Step 8 - lazybuffer_binary_e
 def lazybuffer_binary_e(self, op, other):
-    if op.name == 'ADD' : return LazyBuffer(self._np + other._np)
-    elif op.name == 'SUB' : return LazyBuffer(self._np - other._np)
-    elif op.name == 'MUL' : return LazyBuffer(self._np * other._np)
-    elif op.name == 'DIV' : return LazyBuffer(self._np / other._np)
-    elif op.name == 'CMPLT' : return LazyBuffer((self._np < other._np).astype(self.dtype))
-    elif op.name == 'MAX' : return LazyBuffer(np.maximum(self._np, other._np))
-    else : raise ValueError(f"Unknown binary operation: {op.name}")
+    name = getattr(op, 'name', None)
+    if name == 'ADD' : return LazyBuffer(self._np + other._np)
+    elif name == 'SUB' : return LazyBuffer(self._np - other._np)
+    elif name == 'MUL' : return LazyBuffer(self._np * other._np)
+    elif name == 'DIV' : return LazyBuffer(self._np / other._np)
+    elif name == 'CMPLT' : return LazyBuffer((self._np < other._np).astype(self.dtype))
+    elif name == 'MAX' : return LazyBuffer(np.maximum(self._np, other._np))
+    else : raise ValueError(f"Unknown binary operation: {name}")
 
 # Step 9 - lazybuffer_r (not yet solved)
 # TODO: implement
