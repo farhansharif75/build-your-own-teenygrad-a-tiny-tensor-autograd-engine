@@ -17,8 +17,14 @@ def prod(shape):
 def argsort(values):
     return sorted(range(len(values)), key = values.__getitem__)
 
-# Step 3 - make_op_enums (not yet solved)
-# TODO: implement
+# Step 3 - make_op_enums
+import enum
+def make_op_enums():
+    UnaryOps = enum.Enum('UnaryOps', ['NEG', 'RELU', 'LOG', 'EXP', 'SQRT', 'SIGMOID'])
+    BinaryOps = enum.Enum('BinaryOps', ['ADD', 'SUB', 'MUL', 'DIV', 'CMPLT', 'MAX'])
+    ReduceOps = enum.Enum('ReduceOps', ['SUM', 'MAX'])
+    MovementOps = enum.Enum('MovementOps', ['RESHAPE', 'EXPAND', 'PERMUTE'])
+    return UnaryOps, BinaryOps, ReduceOps, MovementOps
 
 # Step 4 - LazyBuffer (not yet solved)
 # TODO: implement
