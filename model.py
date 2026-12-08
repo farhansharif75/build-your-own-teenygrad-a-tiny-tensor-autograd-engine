@@ -196,9 +196,8 @@ class Add(Function):
         self.ret = lazybuffer_binary_e(x, BinaryOps.ADD, y)
         return self.ret        
     def backward(self, grad_output):
-        grad_x, grad_y = None, None
-        if self.needs_input_grad[0] is True: grad_x = grad_output
-        if self.needs_input_grad[1] is True: grad_y = grad_output
+        grad_x = grad_output if self.needs_input_grad[0] else None
+        grad_y = grad_output if self.needs_input_grad[1] else None
         return grad_x, grad_y
 
 # Step 23 - Sub
