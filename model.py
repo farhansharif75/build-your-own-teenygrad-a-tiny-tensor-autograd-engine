@@ -109,9 +109,9 @@ def permute(self, order):
 class Function:
     def __init__(self, *tensors):
         self.needs_input_grad = [t.requires_grad for t in tensors]
-        if any(self.needs_input_grad) == True: self.requires_grad, self.parents = True, tensors
-        elif None in self.needs_input_grad: self.requires_grad = None
-        else: self.requires_grad = False
+        if any(self.needs_input_grad) == True : self.requires_grad, self.parents = True, tensors
+        elif None in self.needs_input_grad : self.requires_grad = None
+        else : self.requires_grad = False
 
 # Step 14 - function_forward_backward_stubs
 def function_forward_backward_stubs():
@@ -190,8 +190,16 @@ class Sigmoid(Function):
         product = lazybuffer_binary_e(self.ret, BinaryOps.MUL, ret_complement)
         return lazybuffer_binary_e(grad_output, BinaryOps.MUL, product)
 
-# Step 22 - Add (not yet solved)
-# TODO: implement
+# Step 22 - Add
+class Add(Function):
+    def forward(self, x, y):
+        self.ret = lazybuffer_binary_e(x, BinaryOps.ADD, y)
+        return self.ret        
+    def backward(self, grad_output):
+        grad_x, grad_y = None, None
+        if self.needs_input_grad[0] is True: grad_x = grad_output
+        if self.needs_input_grad[1] is True: grad_y = grad_output
+        return grad_x, grad_y
 
 # Step 23 - Sub (not yet solved)
 # TODO: implement
