@@ -96,6 +96,7 @@ LazyBuffer.r = r
 # Step 10 - lazybuffer_reshape
 def reshape(self, new_shape):
     return LazyBuffer(self._np.reshape(new_shape))
+LazyBuffer.reshape = reshape
 
 # Step 11 - lazybuffer_expand
 def expand(self, new_shape):
