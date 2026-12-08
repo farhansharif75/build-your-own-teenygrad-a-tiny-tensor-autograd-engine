@@ -64,7 +64,7 @@ def rand(shape, seed=None):
 
 # Step 7 - lazybuffer_unary_e
 def e(self, op):
-    name = op.name
+    name = getattr(op, 'name', None)
     if name == 'NEG' : return LazyBuffer(-self._np)
     elif name == 'RELU' : return LazyBuffer(np.maximum(self._np, 0))
     elif name == 'LOG' : return LazyBuffer(np.log(self._np)) 
