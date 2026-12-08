@@ -220,8 +220,15 @@ class Mul(Function):
         grad_y = lazybuffer_binary_e(grad_output, BinaryOps.MUL, self.x) if self.needs_input_grad[1] else None
         return (grad_x, grad_y)
 
-# Step 25 - Div (not yet solved)
-# TODO: implement
+# Step 25 - Div
+class Div(Function):
+    def forward(self, x, y):
+        self.x, self.y = x, y
+        return lazybuffer_binary_e(self.x, BinaryOps.DIV, self.y)
+    def backward(self, grad_output):
+        grad_x = lazybuffer_binary_e(grad_output, BinaryOps.DIV, self.y) if self.needs_input_grad[0] else None
+        grad_y = LazyBuffer(- grad_output._np * self.x._np / self.y._np ** 2) if self.needs_input_grad[1] else None
+        return (grad_x, grad_y)
 
 # Step 26 - sum_function_forward (not yet solved)
 # TODO: implement
