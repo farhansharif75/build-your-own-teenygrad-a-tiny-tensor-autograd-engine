@@ -62,7 +62,7 @@ def rand(shape, seed=None):
 
 # Step 7 - lazybuffer_unary_e
 def e(self, op):
-    name = getattr(op, 'name', None)
+    name = op.name
     if name == 'NEG' : return LazyBuffer(-self._np)
     elif name == 'RELU' : return LazyBuffer(np.maximum(self._np, 0))
     elif name == 'LOG' : return LazyBuffer(np.log(self._np)) 
@@ -74,7 +74,7 @@ LazyBuffer.e = e
 
 # Step 8 - lazybuffer_binary_e
 def lazybuffer_binary_e(self, op, other):
-    name = getattr(op, 'name', None)
+    name = op.name
     if name == 'ADD' : return LazyBuffer(self._np + other._np)
     elif name == 'SUB' : return LazyBuffer(self._np - other._np)
     elif name == 'MUL' : return LazyBuffer(self._np * other._np)
@@ -143,8 +143,15 @@ class Neg(Function):
     def backward(self, grad_output):
         return LazyBuffer(-grad_output._np)
 
-# Step 17 - Relu (not yet solved)
-# TODO: implement
+# Step 17 - Relu
+class Relu(Function):
+    def forward(self, x):
+        UnaryOps, BinaryOps, _, _ = make_op_enums()
+        self.ret = x.e(UnaryOps.RELU)
+    def backward(self, grad_output):
+        zero = LazyBuffer.const(0, self.ret._np.shape)
+        mask = lazybuffer_binary_e(zero, BinaryOps.CMPLT, self.ret)
+        return lazybuffer_binary_e(mask, BinaryOps.MUL, grad_output)
 
 # Step 18 - Log (not yet solved)
 # TODO: implement
