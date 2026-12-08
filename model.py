@@ -102,8 +102,15 @@ def expand(self, new_shape):
 def permute(self, order):
     return LazyBuffer(self._np.transpose(order))
 
-# Step 13 - Function (not yet solved)
-# TODO: implement
+# Step 13 - Function
+class Function:
+    def __init__(self, *tensors):
+        self.needs_input_grad = [t.requires_grad for t in tensors]
+        if any(self.needs_input_grad) == True:
+            self.requires_grad = True
+            self.parents = tensors
+        elif None in self.needs_input_grad: self.requires_grad = None
+        else: self.requires_grad = False
 
 # Step 14 - function_forward_backward_stubs (not yet solved)
 # TODO: implement
