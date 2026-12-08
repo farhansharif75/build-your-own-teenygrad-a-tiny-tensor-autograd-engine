@@ -180,7 +180,7 @@ class Sqrt(Function):
         self.ret = x.e(UnaryOps.SQRT)
         return self.ret
     def backward(self, grad_output):
-        return LazyBuffer(grad_output / (2 * self.ret._np))
+        return LazyBuffer(grad_output._np / (2 * self.ret._np))
 
 # Step 21 - Sigmoid
 class Sigmoid(Function):
