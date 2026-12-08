@@ -230,8 +230,11 @@ class Div(Function):
         grad_y = LazyBuffer(- grad_output._np * self.x._np / self.y._np ** 2) if self.needs_input_grad[1] else None
         return (grad_x, grad_y)
 
-# Step 26 - sum_function_forward (not yet solved)
-# TODO: implement
+# Step 26 - sum_function_forward
+class Sum(Function):
+    def forward(self, x, axis):
+        self.input_shape, self.axis = x._np.shape, axis
+        return LazyBuffer(x._np.sum(axis = self.axis, keepdims = True))
 
 # Step 27 - sum_function_backward (not yet solved)
 # TODO: implement
