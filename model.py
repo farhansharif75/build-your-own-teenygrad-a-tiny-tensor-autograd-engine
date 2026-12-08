@@ -198,7 +198,7 @@ class Add(Function):
     def backward(self, grad_output):
         grad_x = grad_output if self.needs_input_grad[0] else None
         grad_y = grad_output if self.needs_input_grad[1] else None
-        return grad_x, grad_y
+        return (grad_x, grad_y)
 
 # Step 23 - Sub
 class Sub(Function):
