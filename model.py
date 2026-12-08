@@ -236,8 +236,11 @@ class Sum(Function):
         self.input_shape, self.axis = x._np.shape, axis
         return LazyBuffer(x._np.sum(axis = self.axis, keepdims = True))
 
-# Step 27 - sum_function_backward (not yet solved)
-# TODO: implement
+# Step 27 - sum_function_backward
+def backward(self, grad_output):
+    grad = grad_output._np
+    grad = np.broadcast_to(grad, self.input_shape)
+    return LazyBuffer(np.ascontiguousarray(grad))
 
 # Step 28 - max_function_forward (not yet solved)
 # TODO: implement
