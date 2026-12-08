@@ -26,6 +26,8 @@ def make_op_enums():
     MovementOps = enum.Enum('MovementOps', ['RESHAPE', 'EXPAND', 'PERMUTE'])
     return UnaryOps, BinaryOps, ReduceOps, MovementOps
 
+UnaryOps, BinaryOps, ReduceOps, MovementOps = make_op_enums()
+
 # Step 4 - LazyBuffer
 import numpy as np
 class LazyBuffer:
@@ -145,9 +147,10 @@ class Neg(Function):
 
 # Step 17 - Relu
 class Relu(Function):
+    UnaryOps, BinaryOps, ReduceOps, MovementOps = make_op_enums()
     def forward(self, x):
-        UnaryOps, BinaryOps, _, _ = make_op_enums()
         self.ret = x.e(UnaryOps.RELU)
+        return self.ret
     def backward(self, grad_output):
         zero = LazyBuffer.const(0, self.ret._np.shape)
         mask = lazybuffer_binary_e(zero, BinaryOps.CMPLT, self.ret)
