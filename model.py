@@ -244,6 +244,7 @@ def backward(self, grad_output):
     grad = grad_output._np
     grad = np.broadcast_to(grad, self.input_shape)
     return LazyBuffer(np.ascontiguousarray(grad))
+Sum.backward = backward
 
 # Step 28 - max_function_forward
 class Max(Function):
