@@ -285,7 +285,7 @@ def expand_function_forward(ctx, x, shape):
 def expand_function_backward(ctx, grad_output):
     axes = tuple(i for i in range(len(ctx.input_shape))
     if ctx.input_shape[i] == 1 and grad_output.shape[i] != 1)
-    return grad_output.r(ReduceOps.SUM, axes)
+    return grad_output.r(op = ReduceOps.SUM, axis = axes)
 
 # Step 33 - permute_function_forward_backward (not yet solved)
 # TODO: implement
