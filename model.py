@@ -64,7 +64,7 @@ def rand(shape, seed=None):
 
 # Step 7 - lazybuffer_unary_e
 def e(self, op):
-    name = getattr(op, 'name', None)
+    name = op.name
     if name == 'NEG' : return LazyBuffer(-self._np)
     elif name == 'RELU' : return LazyBuffer(np.maximum(self._np, 0))
     elif name == 'LOG' : return LazyBuffer(np.log(self._np)) 
@@ -91,6 +91,7 @@ def r(self, op, axis):
     if name == 'SUM' : return LazyBuffer(self._np.sum(axis = axis, keepdims = True))
     elif name == 'MAX' : return LazyBuffer(self._np.max(axis = axis, keepdims = True))
     else : raise ValueError(f'Unknown reduction operation: {name}')
+LazyBuffer.r = r
 
 # Step 10 - lazybuffer_reshape
 def reshape(self, new_shape):
@@ -249,8 +250,12 @@ class Max(Function):
          self.ret = x._np.max(axis = self.axis, keepdims = True)
          return LazyBuffer(self.ret)
 
-# Step 29 - max_function_backward (not yet solved)
-# TODO: implement
+# Step 29 - max_function_backward
+def backward(self, grad_output):
+    self.ret = self.expand(self.x._np.shape)
+    max_is_1s = lazybuffer_binary_e(LazyBuffer(np.ones(self.x.shape)), BinaryOps.SUB, lazybuffer_binary_e(self.x, BinaryOps.CMPLT. self.ret))
+    max_is_1s = r(ReduceOps.SUM, axis = self.axis)
+Max.backward = backward
 
 # Step 30 - Reshape (not yet solved)
 # TODO: implement
