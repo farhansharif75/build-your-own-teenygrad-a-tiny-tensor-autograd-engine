@@ -76,7 +76,7 @@ LazyBuffer.e = e
 
 # Step 8 - lazybuffer_binary_e
 def lazybuffer_binary_e(self, op, other):
-    name = op.name
+    name = getattr(op, 'name', None)
     if name == 'ADD' : return LazyBuffer(self._np + other._np)
     elif name == 'SUB' : return LazyBuffer(self._np - other._np)
     elif name == 'MUL' : return LazyBuffer(self._np * other._np)
@@ -90,7 +90,7 @@ def r(self, op, axis):
     name = getattr(op, 'name', None)
     if name == 'SUM' : return LazyBuffer(self._np.sum(axis = axis, keepdims = True))
     elif name == 'MAX' : return LazyBuffer(self._np.max(axis = axis, keepdims = True))
-    else : raise ValueError(f'Unknown reduction operation: {f}')
+    else : raise ValueError(f'Unknown reduction operation: {name}')
 
 # Step 10 - lazybuffer_reshape
 def reshape(self, new_shape):
@@ -147,12 +147,11 @@ class Neg(Function):
 
 # Step 17 - Relu
 class Relu(Function):
-    UnaryOps, BinaryOps, ReduceOps, MovementOps = make_op_enums()
     def forward(self, x):
         self.ret = x.e(UnaryOps.RELU)
         return self.ret
     def backward(self, grad_output):
-        zero = LazyBuffer.const(0, self.ret._np.shape)
+        zero = LazyBuffer.const(0, self.ret.shape)
         mask = lazybuffer_binary_e(zero, BinaryOps.CMPLT, self.ret)
         return lazybuffer_binary_e(mask, BinaryOps.MUL, grad_output)
 
