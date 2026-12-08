@@ -76,7 +76,7 @@ LazyBuffer.e = e
 
 # Step 8 - lazybuffer_binary_e
 def lazybuffer_binary_e(self, op, other):
-    name = getattr(op, 'name', None)
+    name = op.name
     if name == 'ADD' : return LazyBuffer(self._np + other._np)
     elif name == 'SUB' : return LazyBuffer(self._np - other._np)
     elif name == 'MUL' : return LazyBuffer(self._np * other._np)
@@ -106,6 +106,7 @@ LazyBuffer.expand = expand
 # Step 12 - lazybuffer_permute
 def permute(self, order):
     return LazyBuffer(self._np.transpose(order))
+LazyBuffer.permute = permute
 
 # Step 13 - Function
 class Function:
@@ -253,9 +254,10 @@ class Max(Function):
 
 # Step 29 - max_function_backward
 def backward(self, grad_output):
-    self.ret = self.expand(self.x._np.shape)
+    self.ret = self.x.expand(self.x._np.shape)
+    mask = lazybuffer_binary_e(self.x, BinaryOps.CMPLT. self.ret)
     max_is_1s = lazybuffer_binary_e(LazyBuffer(np.ones(self.x.shape)), BinaryOps.SUB, lazybuffer_binary_e(self.x, BinaryOps.CMPLT. self.ret))
-    max_is_1s = r(ReduceOps.SUM, axis = self.axis)
+    max_is_1s = self.x.r(ReduceOps.SUM, axis = self.axis)
 Max.backward = backward
 
 # Step 30 - Reshape (not yet solved)
