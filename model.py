@@ -249,12 +249,12 @@ def backward(self, grad_output):
 class Max(Function):
     def forward(self, x, axis):
          self.x, self.axis = x, axis
-         self.ret = x._np.max(axis = self.axis, keepdims = True)
-         return LazyBuffer(self.ret)
+         self.ret = LazyBuffer(x._np.max(axis = self.axis, keepdims = True))
+         return self.ret
 
 # Step 29 - max_function_backward
 def backward(self, grad_output):
-    self.ret = self.x.expand(self.x._np.shape)
+    self.ret = self.ret.expand(self.x._np.shape)
     mask = lazybuffer_binary_e(self.x, BinaryOps.CMPLT. self.ret)
     max_is_1s = lazybuffer_binary_e(LazyBuffer(np.ones(self.x.shape)), BinaryOps.SUB, lazybuffer_binary_e(self.x, BinaryOps.CMPLT. self.ret))
     max_is_1s = self.x.r(ReduceOps.SUM, axis = self.axis)
