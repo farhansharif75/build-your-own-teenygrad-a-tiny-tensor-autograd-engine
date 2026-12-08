@@ -106,9 +106,7 @@ def permute(self, order):
 class Function:
     def __init__(self, *tensors):
         self.needs_input_grad = [t.requires_grad for t in tensors]
-        if any(self.needs_input_grad) == True:
-            self.requires_grad = True
-            self.parents = tensors
+        if any(self.needs_input_grad) == True: self.requires_grad, self.parents = True, tensors
         elif None in self.needs_input_grad: self.requires_grad = None
         else: self.requires_grad = False
 
