@@ -242,8 +242,12 @@ def backward(self, grad_output):
     grad = np.broadcast_to(grad, self.input_shape)
     return LazyBuffer(np.ascontiguousarray(grad))
 
-# Step 28 - max_function_forward (not yet solved)
-# TODO: implement
+# Step 28 - max_function_forward
+class Max(Function):
+    def forward(self, x, axis):
+         self.x, self.axis = x, axis
+         self.ret = x._np.max(axis = self.axis, keepdims = True)
+         return LazyBuffer(self.ret)
 
 # Step 29 - max_function_backward (not yet solved)
 # TODO: implement
