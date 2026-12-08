@@ -101,6 +101,7 @@ def reshape(self, new_shape):
 def expand(self, new_shape):
     new_shape = tuple(int(dim) for dim in new_shape)
     return LazyBuffer(np.array(np.broadcast_to(self._np, new_shape)))
+LazyBuffer.expand = expand
 
 # Step 12 - lazybuffer_permute
 def permute(self, order):
