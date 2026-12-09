@@ -393,8 +393,12 @@ def bind_unary_tensor_methods():
     'sigmoid' : _make(Sigmoid)}
     return methods
 
-# Step 41 - broadcasted (not yet solved)
-# TODO: implement
+# Step 41 - broadcasted
+def broadcasted(x, y):
+    ax, ay = x.data._np, y.data._np
+    broadcast = np.broadcast_arrays(ax, ay)
+    arrx, arry = np.ascontiguousarray(broadcast[0], dtype = np.float32), np.ascontiguousarray(broadcast[1], dtype = np.float32)
+    return tensor_from_data(arrx), tensor_from_data(arry)
 
 # Step 42 - bind_binary_tensor_methods (not yet solved)
 # TODO: implement
