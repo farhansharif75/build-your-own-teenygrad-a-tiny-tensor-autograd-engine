@@ -400,8 +400,24 @@ def broadcasted(x, y):
     arrx, arry = np.ascontiguousarray(broadcast[0], dtype = np.float32), np.ascontiguousarray(broadcast[1], dtype = np.float32)
     return tensor_from_data(arrx), tensor_from_data(arry)
 
-# Step 42 - bind_binary_tensor_methods (not yet solved)
-# TODO: implement
+# Step 42 - bind_binary_tensor_methods
+def bind_binary_tensor_methods():
+    def add(self, other):
+        x, y = broadcasted(self, other)
+        return Add.apply(x, y)
+    def sub(self, other):
+        x, y = broadcasted(self, other)
+        return Sub.apply(x, y)
+    def mul(self, other):
+        x, y = broadcasted(self, other)
+        return Mul.apply(x, y)
+    def div(self, other):
+        x, y = broadcasted(self, other)
+        return Div.apply(x, y)
+    Tensor.add, Tensor.__add__ = add, add
+    Tensor.sub, Tensor.__sub__ = sub, sub
+    Tensor.mul, Tensor.__mul__ = mul, mul
+    Tensor.div, Tensor.__truediv__ = div, div
 
 # Step 43 - bind_movement_tensor_methods (not yet solved)
 # TODO: implement
