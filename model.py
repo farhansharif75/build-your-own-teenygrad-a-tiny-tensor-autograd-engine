@@ -340,8 +340,13 @@ def tensor_creation_helpers():
         return full_fn(shape, 1.0)
     return (zeros_fn, ones_fn, full_fn)
 
-# Step 37 - tensor_randn (not yet solved)
-# TODO: implement
+# Step 37 - tensor_randn
+def tensor_randn(shape, seed=None, requires_grad=False):
+    rng = np.random.default_rng(seed = seed)
+    shape = tuple(i for i in shape) if shape else 1
+    u = rng.random(size = (2, *shape)); u1, u2 = u[0], u[1]
+    z = np.sqrt(-2 * np.log(np.clip(u1, 1e-12, 1.0))) * np.cos(2 * np.pi * u2)
+    return Tensor(LazyBuffer(z.astype(np.float32)), requires_grad = requires_grad)
 
 # Step 38 - build_topological_order (not yet solved)
 # TODO: implement
