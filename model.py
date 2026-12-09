@@ -297,8 +297,33 @@ def permute_function_forward_backward():
         return grad_output.permute(inv)
     return forward, backward
 
-# Step 34 - Tensor (not yet solved)
-# TODO: implement
+# Step 34 - Tensor
+class Tensor:
+    def __init__(self, data, requires_grad = False, _ctx = None):
+        self.lazydata = data if isinstance(data, LazyBuffer) else LazyBuffer(np.asarray(data, dtype = np.float32))
+        self.requires_grad, self.grad, self._ctx = requires_grad, None, _ctx
+
+    @property
+    def data(self):
+        return self.lazydata
+
+    @data.setter
+    def data(self, value):
+        if isinstance(value, LazyBuffer):
+            self.lazydata = value
+        else:
+            raise ValueError("'value' must be a LazyBuffer")
+
+    @property
+    def shape(self):
+        return self.lazydata.shape
+
+    @property
+    def dtype(self):
+        return self.lazydata.dtype
+
+    def numpy(self):
+        return self.lazydata._np
 
 # Step 35 - tensor_from_data (not yet solved)
 # TODO: implement
