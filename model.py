@@ -490,8 +490,12 @@ def tensor_softmax(x, axis=-1):
     out = exps / exps.sum(axis = axis, keepdims = True)
     return tensor_from_data(out)
 
-# Step 49 - tensor_log_softmax (not yet solved)
-# TODO: implement
+# Step 49 - tensor_log_softmax
+def tensor_log_softmax(x, axis=-1):
+    x_np = x.numpy().astype(np.float64)
+    normed = x_np - x_np.max(axis=axis, keepdims=True)
+    lse = normed - np.log(np.exp(normed).sum(axis=axis, keepdims=True))
+    return Tensor(LazyBuffer(lse))
 
 # Step 50 - sparse_categorical_cross_entropy (not yet solved)
 # TODO: implement
