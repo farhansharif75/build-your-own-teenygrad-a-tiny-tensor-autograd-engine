@@ -430,10 +430,32 @@ def bind_movement_tensor_methods():
         return Expand.apply(self, shape = tuple(shape))
     def permute(self, order):
         return Permute.apply(self, order = tuple(order))
+    Tensor.expand = expand
+    Tensor.reshape = reshape
+    Tensor.permute = permute
     return {'expand' : expand, 'reshape' : reshape, 'permute' : permute}
 
-# Step 44 - bind_reduce_tensor_methods (not yet solved)
-# TODO: implement
+# Step 44 - bind_reduce_tensor_methods
+def bind_reduce_tensor_methods():
+    def _axes(ndim, axis):
+        if axis is None:
+            return tuple(range(ndim))
+        if isinstance(axis, int):
+            axis = (axis,)
+        return tuple(a % ndim for a in axis)
+    def _reduce(F, t, axis, keepdim):
+        axes = _axes(len(t.shape), axis)
+        out = F.apply(t, axis=axes)
+        if keepdim:
+            return out
+        new_shape = tuple(s for i, s in enumerate(t.shape) if i not in axes)
+        return Reshape.apply(out, shape=new_shape)
+    def sum(self, axis = None, keepdim = False):
+        return _reduce(Sum, self, axis, keepdim)
+    def max(self, axis = None, keepdim = False):
+        return _reduce(Max, self, axis, keepdim)
+    Tensor.sum = sum
+    Tensor.max = max
 
 # Step 45 - tensor_mean (not yet solved)
 # TODO: implement
