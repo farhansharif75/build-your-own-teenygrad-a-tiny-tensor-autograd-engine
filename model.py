@@ -482,8 +482,13 @@ def tensor_matmul_2d(a, b):
     result = (a_reshaped * b_reshaped).sum(axis = 1)
     return type(a)(LazyBuffer(result.astype(np.float32)))
 
-# Step 48 - tensor_softmax (not yet solved)
-# TODO: implement
+# Step 48 - tensor_softmax
+def tensor_softmax(x, axis=-1):
+    x_np = x.numpy()
+    x_max = x_np.max(axis = axis, keepdims = True)
+    exps= np.exp(x_np - x_max)
+    out = exps / exps.sum(axis = axis, keepdims = True)
+    return tensor_from_data(out)
 
 # Step 49 - tensor_log_softmax (not yet solved)
 # TODO: implement
