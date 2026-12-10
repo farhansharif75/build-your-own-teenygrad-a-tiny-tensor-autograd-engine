@@ -419,8 +419,18 @@ def bind_binary_tensor_methods():
     Tensor.mul, Tensor.__mul__ = mul, mul
     Tensor.div, Tensor.__truediv__ = div, div
 
-# Step 43 - bind_movement_tensor_methods (not yet solved)
-# TODO: implement
+# Step 43 - bind_movement_tensor_methods
+def bind_movement_tensor_methods():
+    Expand = type("Expand", (Function,), {"forward": expand_function_forward, "backward": expand_function_backward})
+    perm_fwd, perm_bwd = permute_function_forward_backward()
+    Permute = type("Permute", (Function,), {"forward": perm_fwd, "backward": perm_bwd})
+    def reshape(self, shape):
+        return Reshape.apply(self, shape = tuple(shape))
+    def expand(self, shape):
+        return Expand.apply(self, shape = tuple(shape))
+    def permute(self, order):
+        return Permute.apply(self, order = tuple(order))
+    return {'expand' : expand, 'reshape' : reshape, 'permute' : permute}
 
 # Step 44 - bind_reduce_tensor_methods (not yet solved)
 # TODO: implement
