@@ -497,8 +497,13 @@ def tensor_log_softmax(x, axis=-1):
     lse = normed - np.log(np.exp(normed).sum(axis=axis, keepdims=True))
     return Tensor(LazyBuffer(lse))
 
-# Step 50 - sparse_categorical_cross_entropy (not yet solved)
-# TODO: implement
+# Step 50 - sparse_categorical_cross_entropy
+def sparse_categorical_cross_entropy(logits, labels):
+    t = logits if isinstance(logits, Tensor) else tensor_from_data(logits)
+    log_probs = tensor_log_softmax(t, axis=-1).numpy()
+    labels_flat = np.asarray(labels).astype(int).reshape(-1)
+    picked = log_probs[np.arange(len(labels_flat)), labels_flat]
+    return Tensor(LazyBuffer(np.asarray(-picked.mean(), dtype=np.float64)))
 
 # Step 51 - Linear (not yet solved)
 # TODO: implement
