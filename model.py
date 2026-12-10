@@ -465,8 +465,13 @@ def tensor_mean(x, axis=None, keepdim=False):
     out = arr.mean(axis = axis, keepdims = keepdim)
     return tensor_from_data(out)
 
-# Step 46 - tensor_transpose (not yet solved)
-# TODO: implement
+# Step 46 - tensor_transpose
+def tensor_transpose(x, ax1=-2, ax2=-1):
+    shape = x.shape
+    n = len(x.shape); order = list(range(n))
+    a1, a2 = ax1 % n, ax2 % n
+    order[a1], order[a2] = order[a2], order[a1]
+    return x.permute(order)
 
 # Step 47 - tensor_matmul_2d (not yet solved)
 # TODO: implement
