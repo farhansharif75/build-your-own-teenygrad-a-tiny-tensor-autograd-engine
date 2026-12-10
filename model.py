@@ -473,8 +473,14 @@ def tensor_transpose(x, ax1=-2, ax2=-1):
     order[a1], order[a2] = order[a2], order[a1]
     return x.permute(order)
 
-# Step 47 - tensor_matmul_2d (not yet solved)
-# TODO: implement
+# Step 47 - tensor_matmul_2d
+def tensor_matmul_2d(a, b):
+    m, ka = a.shape; kb, n = b.shape
+    if ka != kb:
+        raise ValueError(f"shape mismatch: {a.shape} @ {b.shape}")
+    a_reshaped, b_reshaped = a.numpy().reshape((m, ka, 1)), b.numpy().reshape((1, kb, n))
+    result = (a_reshaped * b_reshaped).sum(axis = 1)
+    return type(a)(LazyBuffer(result.astype(np.float32)))
 
 # Step 48 - tensor_softmax (not yet solved)
 # TODO: implement
