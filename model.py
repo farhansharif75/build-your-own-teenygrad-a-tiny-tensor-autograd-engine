@@ -457,8 +457,13 @@ def bind_reduce_tensor_methods():
     Tensor.sum = sum
     Tensor.max = max
 
-# Step 45 - tensor_mean (not yet solved)
-# TODO: implement
+# Step 45 - tensor_mean
+def tensor_mean(x, axis=None, keepdim=False):
+    def _to_np(x):
+        return x.data._np
+    arr = _to_np(x)
+    out = arr.mean(axis = axis, keepdims = keepdim)
+    return tensor_from_data(out)
 
 # Step 46 - tensor_transpose (not yet solved)
 # TODO: implement
