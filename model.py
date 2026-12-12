@@ -505,8 +505,16 @@ def sparse_categorical_cross_entropy(logits, labels):
     picked = log_probs[np.arange(len(labels_flat)), labels_flat]
     return Tensor(LazyBuffer(np.asarray(-picked.mean(), dtype=np.float64)))
 
-# Step 51 - Linear (not yet solved)
-# TODO: implement
+# Step 51 - Linear
+class Linear:
+    def __init__(self, in_features, out_features, seed=None):
+        self.weight = tensor_randn(shape = (in_features, out_features), seed = seed, requires_grad = True)
+        self.bias = tensor_randn(shape = (out_features,), seed = None if seed is None else seed, requires_grad = True)
+    def __call__(self, x):
+        y = tensor_matmul_2d(x, self.weight).numpy() + self.bias.numpy()
+        return Tensor(LazyBuffer(y.astype(np.float32)))
+    def parameters(self):
+        return self.weight, self.bias
 
 # Step 52 - MLP (not yet solved)
 # TODO: implement
